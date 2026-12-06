@@ -646,7 +646,7 @@ body.photo-viewer-open { overflow: hidden; }
 
 .choice-opt {
   display: inline-block;
-  margin-right: 1.2rem;
+  margin: 0.3rem 0.6rem 0.3rem 0;
 }
 
 .choice-opt input {
@@ -661,16 +661,38 @@ body.photo-viewer-open { overflow: hidden; }
 }
 
 .choice-opt span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--ink-soft);
   color: var(--ink);
   font-size: 1.15rem;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
   cursor: pointer;
 }
 
-.choice-opt input:checked + span,
+.choice-opt span::before {
+  content: "";
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.choice-opt input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fffdf9;
+}
+
+.choice-opt input:checked + span::before {
+  background: currentColor;
+}
+
 .choice-opt input:focus-visible + span {
-  color: var(--red);
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 .rsvp-form button {
