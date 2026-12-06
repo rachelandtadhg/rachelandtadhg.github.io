@@ -494,44 +494,71 @@ main {
   grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
   margin: 2.5rem auto 0;
-  padding: 1rem 0 1rem 1.75rem;
+  padding: 1rem 0;
   max-width: 520px;
-}
-
-.photo-grid::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 1px;
-  background: var(--line);
 }
 
 .photo-grid .film-strip {
   grid-column: 1;
   width: 100%;
   align-self: start;
-  padding: 0.55rem;
   background: transparent;
-  border: 1px solid var(--line);
 }
+
+.photo-enlarge {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.photo-enlarge:focus-visible {
+  outline: 2px solid var(--ink-soft);
+  outline-offset: 5px;
+}
+
+body.photo-viewer-open { overflow: hidden; }
+
+.photo-viewer {
+  max-width: 95vw;
+  max-height: 95dvh;
+  padding: 1rem;
+  border: 0;
+  background: #fffdf9;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.photo-viewer::backdrop { background: rgb(20 15 20 / 85%); }
+
+.photo-viewer img {
+  display: block;
+  max-width: 100%;
+  max-height: 75dvh;
+  width: auto;
+  height: auto;
+  margin: auto;
+  object-fit: contain;
+}
+
+.photo-viewer-close {
+  display: block;
+  margin: 0 0 0.75rem auto;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.photo-viewer p { margin: 0.75rem 0 0; }
 
 .photo-grid .film-strip img {
   display: block;
   height: auto;
-}
-
-.photo-grid .film-strip::before {
-  content: "";
-  position: absolute;
-  top: 1.5rem;
-  left: -1.75rem;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ink-soft);
-  transform: translateX(-50%);
 }
 
 @media (max-width: 600px) {

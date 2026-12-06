@@ -100,23 +100,17 @@ window.WEDDING = {
 
   stay: {
     heading: "Places to stay",
-    paragraphs: [
-      "The Ravenswood has 33 en-suite rooms for the night of our wedding, all including breakfast.",
-    ],
+    paragraphs: [],
   },
 
   photos: [
-    { src: "img/photos/memories-01.jpg", alt: "Rachel and Tadhg beside an illuminated lake at night" },
-    { src: "img/photos/memories-02.jpg", alt: "Rachel and Tadhg dressed up for a formal evening" },
-    { src: "img/photos/memories-03.jpg", alt: "Rachel and Tadhg on a waterfront balcony" },
-    { src: "img/photos/memories-04.jpg", alt: "Rachel and Tadhg among rolling green hills" },
-    { src: "img/photos/memories-05.jpg", alt: "Rachel and Tadhg beside a lake at sunset" },
-    { src: "img/photos/memories-06.jpg", alt: "Rachel and Tadhg celebrating with keys and drinks" },
-    { src: "img/photos/memories-07.jpg", alt: "Rachel and Tadhg in front of carved arches and mosaic tiles" },
-    { src: "img/photos/memories-08.jpg", alt: "Rachel and Tadhg dining in a garden" },
-    { src: "img/photos/memories-09.jpg", alt: "Rachel and Tadhg visiting an ancient stone temple" },
-    { src: "img/photos/memories-10.jpg", alt: "Rachel and Tadhg showing an engagement ring with a cathedral behind them" },
-    { src: "img/photos/memories-11.jpg", alt: "Rachel and Tadhg celebrating their engagement outside a pub" },
+    { src: "img/photos/memories-01.jpg", alt: "Rachel and Tadhg beside an illuminated lake at night", caption: "October 2014 - Rachel’s debs" },
+    { src: "img/photos/memories-02.jpg", alt: "Rachel and Tadhg dressed up for a formal evening", caption: "August 2017 - Las Vegas" },
+    { src: "img/photos/memories-03.jpg", alt: "Rachel and Tadhg on a waterfront balcony", caption: "January 2023 - New Zealand" },
+    { src: "img/photos/memories-06.jpg", alt: "Rachel and Tadhg celebrating with keys and drinks", caption: "February 2024 - Getting the keys to our flat" },
+    { src: "img/photos/memories-07.jpg", alt: "Rachel and Tadhg in front of carved arches and mosaic tiles", caption: "November 2024 - Marrakech" },
+    { src: "img/photos/memories-08.jpg", alt: "Rachel and Tadhg dining in a garden", caption: "June 2025 - Hosting in our garden" },
+    { src: "img/photos/memories-10.jpg", alt: "Rachel and Tadhg showing an engagement ring with a cathedral behind them", caption: "6th December 2025 - Engaged in York!" },
   ],
 
   rsvp: {

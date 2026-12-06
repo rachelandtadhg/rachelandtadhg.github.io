@@ -55,7 +55,7 @@
       travel: "Getting there — " + names,
       stay: "Places to stay — " + names,
       qa: "Q&A — " + names,
-      photos: "Photos — " + names,
+      photos: "Our story — " + names,
       rsvp: "RSVP — " + names,
     };
     if (titles[page]) document.title = titles[page];
@@ -109,10 +109,49 @@
     var gallery = $("[data-gallery]");
     if (gallery) {
       gallery.innerHTML = "";
+      var viewer = document.createElement("dialog");
+      viewer.className = "photo-viewer";
+      viewer.setAttribute("aria-label", "Enlarged photo");
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "photo-viewer-close";
+      close.textContent = "Close ×";
+      var enlarged = document.createElement("img");
+      var viewerCaption = document.createElement("p");
+      viewer.append(close, enlarged, viewerCaption);
+      document.body.appendChild(viewer);
+      close.addEventListener("click", function () { viewer.close(); });
+      viewer.addEventListener("click", function (event) {
+        if (event.target === viewer) viewer.close();
+      });
+      viewer.addEventListener("close", function () {
+        document.body.classList.remove("photo-viewer-open");
+      });
       W.photos.forEach(function (photo) {
         var strip = document.createElement("div");
         strip.className = "film-strip";
-        strip.appendChild(filmFigure(photo));
+        var figure = filmFigure(photo);
+        var openPhoto = document.createElement("button");
+        openPhoto.type = "button";
+        openPhoto.className = "photo-enlarge";
+        openPhoto.setAttribute("aria-label", "Enlarge photo: " + (photo.caption || photo.alt));
+        openPhoto.setAttribute("aria-haspopup", "dialog");
+        openPhoto.appendChild(figure.querySelector("img"));
+        figure.appendChild(openPhoto);
+        openPhoto.addEventListener("click", function () {
+          enlarged.src = photo.src;
+          enlarged.alt = photo.alt || "";
+          viewerCaption.textContent = photo.caption || "";
+          viewerCaption.hidden = !photo.caption;
+          viewer.showModal();
+          document.body.classList.add("photo-viewer-open");
+        });
+        if (photo.caption) {
+          var caption = document.createElement("figcaption");
+          caption.textContent = photo.caption;
+          figure.appendChild(caption);
+        }
+        strip.appendChild(figure);
         gallery.appendChild(strip);
       });
     }
